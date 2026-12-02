@@ -1,0 +1,138 @@
+/* Custom styles for Pempek Koyek POS & Owner Dashboard */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap');
+
+:root {
+  --primary: #c2410c;
+  --primary-hover: #9a3412;
+  --secondary: #d97706;
+  --dark-cuko: #1c1917;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Card hover animation */
+.product-card {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(194, 65, 12, 0.12), 0 8px 10px -6px rgba(194, 65, 12, 0.08);
+}
+.product-card:active {
+  transform: scale(0.98);
+}
+
+/* Low Stock Warning Pulsing Effect */
+@keyframes warning-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(0.98); }
+}
+.low-stock-pulse {
+  animation: warning-pulse 1.8s infinite ease-in-out;
+}
+
+/* Thermal Receipt Styling */
+.receipt-paper {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  background-color: #ffffff;
+  color: #111827;
+  position: relative;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.12);
+  border-radius: 8px 8px 0 0;
+}
+
+/* Sawtooth edge on thermal paper */
+.receipt-paper::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: radial-gradient(circle, transparent, transparent 50%, #ffffff 50%, #ffffff 100%);
+  background-size: 16px 16px;
+}
+
+.receipt-divider {
+  border-bottom: 1px dashed #6b7280;
+  margin: 8px 0;
+}
+
+.receipt-double-divider {
+  border-bottom: 2px dashed #374151;
+  margin: 10px 0;
+}
+
+/* Toast container */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast-msg {
+  pointer-events: auto;
+  animation: slideInRight 0.25s ease-out forwards;
+}
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* PRINT MEDIA QUERY FOR THERMAL PRINTER (58mm / 80mm) */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt-area, #printable-receipt-area * {
+    visibility: visible;
+  }
+  #printable-receipt-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    margin: 0;
+    padding: 10px;
+    background: #fff;
+    color: #000;
+    font-size: 12px;
+    font-family: 'Courier New', Courier, monospace;
+    box-shadow: none !important;
+  }
+  .receipt-paper::after {
+    display: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
